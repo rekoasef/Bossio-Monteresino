@@ -64,17 +64,17 @@
               Una guía gratuita con 6 claves jurídicas y humanas para cuidar el patrimonio y los vínculos de tu empresa familiar agropecuaria.
             </p>
             <div class="hero__acciones entra" style="--i:2">
-              <a class="boton boton--primario" href="/descargas/guia-el-campo-tambien-necesita-acuerdos.pdf" download="Guia-El-campo-tambien-necesita-acuerdos.pdf">
+              <a class="boton boton--primario" href="#descarga-guia" data-abrir="descarga-guia">
                 <i class="ph-bold ph-download-simple" aria-hidden="true"></i> Descargar la guía gratis
               </a>
-              <a class="boton boton--fantasma" href="/descargas/guia-el-campo-tambien-necesita-acuerdos.pdf" target="_blank" rel="noopener">
+              <a class="boton boton--fantasma" href="#descarga-guia" data-abrir="descarga-guia">
                 <i class="ph ph-book-open-text" aria-hidden="true"></i> Leer online
               </a>
             </div>
             <ul class="hero__datos entra" style="--i:3">
               <li><i class="ph-fill ph-file-pdf" aria-hidden="true"></i> PDF de 17 páginas</li>
               <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Autodiagnóstico de 12 preguntas</li>
-              <li><i class="ph-fill ph-lock-open" aria-hidden="true"></i> Sin registrarte</li>
+              <li><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> Solo te pedimos tu email</li>
             </ul>
             <p class="hero__autora entra" style="--i:4">
               Escrita por <strong>María Florencia Bossio</strong>, abogada de Bossio & Monteresino Estudio Jurídico.
@@ -239,7 +239,7 @@
             <span class="resultado__cuenta" data-cuenta>0</span>
             <h3 data-resultado-titulo>Situaciones marcadas</h3>
             <p data-resultado-texto>Tocá las preguntas en las que reconozcas a tu empresa. No es un puntaje: es un punto de partida para conversar.</p>
-            <a class="boton boton--primario" href="/descargas/guia-el-campo-tambien-necesita-acuerdos.pdf" download="Guia-El-campo-tambien-necesita-acuerdos.pdf">
+            <a class="boton boton--primario" href="#descarga-guia" data-abrir="descarga-guia">
               <i class="ph-bold ph-download-simple" aria-hidden="true"></i> Descargar la guía
             </a>
             <a class="boton boton--fantasma" data-wa-diagnostico href="https://wa.me/5493476616820" target="_blank" rel="noopener">
@@ -275,7 +275,7 @@
           <h2 id="titulo-cierre" class="revela">Una buena consulta empieza con una pregunta clara.</h2>
           <p class="revela" style="--i:1">No hace falta tener todos los papeles perfectos. Descargá la guía, marcá dos situaciones y, si querés ordenar la de tu empresa, coordinamos una consulta.</p>
           <div class="cierre__acciones revela" style="--i:2">
-            <a class="boton boton--primario" href="/descargas/guia-el-campo-tambien-necesita-acuerdos.pdf" download="Guia-El-campo-tambien-necesita-acuerdos.pdf">
+            <a class="boton boton--primario" href="#descarga-guia" data-abrir="descarga-guia">
               <i class="ph-bold ph-download-simple" aria-hidden="true"></i> Descargar la guía gratis
             </a>
             <a class="boton boton--fantasma" data-wa="Hola Florencia, leí la guía «El campo también necesita acuerdos» y me gustaría coordinar una consulta." href="https://wa.me/5493476616820" target="_blank" rel="noopener">
@@ -314,6 +314,57 @@
     <a class="flotante-wa" href="https://wa.me/5493476616820" data-wa="Hola Florencia, vengo de la guía «El campo también necesita acuerdos» y quiero hacer una consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
       <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
     </a>
+
+    <!-- POP-UP DE DESCARGA: pide el email -->
+    <dialog id="descarga-guia" class="acceso" aria-labelledby="titulo-descarga">
+      <button class="acceso__cerrar" type="button" data-cerrar aria-label="Cerrar">
+        <i class="ph ph-x" aria-hidden="true"></i>
+      </button>
+
+      <div class="acceso__cuerpo">
+        <div data-paso-form>
+          <div class="acceso__icono"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i></div>
+          <h2 id="titulo-descarga">Descargá la guía gratis</h2>
+          <p class="acceso__texto">Dejanos tu email y descargala al instante.</p>
+          <form data-form novalidate>
+            <label for="email-guia">Tu email</label>
+            <div class="campo">
+              <input id="email-guia" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="nombre@ejemplo.com" aria-describedby="error-guia" required />
+            </div>
+            <label class="casilla">
+              <input type="checkbox" name="novedades" />
+              <span>Quiero recibir por email novedades y nuevos materiales del estudio.</span>
+            </label>
+            <div class="trampa" aria-hidden="true">
+              <label for="sitio-guia">No completar</label>
+              <input id="sitio-guia" name="sitio" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p id="error-guia" class="acceso__error" data-error hidden>
+              <i class="ph-fill ph-warning-circle" aria-hidden="true"></i>
+              <span data-error-texto></span>
+            </p>
+            <button class="boton boton--primario" type="submit" data-enviar>
+              <span data-enviar-texto>Quiero la guía</span>
+              <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </button>
+            <p class="acceso__privacidad">No compartimos tu email con nadie.</p>
+          </form>
+        </div>
+
+        <div class="acceso__listo" data-paso-listo hidden>
+          <div class="acceso__check"><i class="ph-bold ph-check" aria-hidden="true"></i></div>
+          <h2 tabindex="-1" data-titulo-listo>¡Listo! Tu guía está lista</h2>
+          <p class="acceso__texto">Gracias por tu interés. Ojalá te ayude a ordenar las conversaciones en familia.</p>
+          <button class="boton boton--primario" type="button" data-descargar>
+            <i class="ph-bold ph-download-simple" aria-hidden="true"></i> <span>Descargar la guía (PDF)</span>
+          </button>
+          <button class="boton boton--contorno" type="button" data-leer>
+            <i class="ph ph-book-open-text" aria-hidden="true"></i> <span>Leer online</span>
+          </button>
+          <p class="acceso__nota" data-nota-listo>Si la descarga no arranca, tocá el botón otra vez: cada vez se genera un enlace nuevo.</p>
+        </div>
+      </div>
+    </dialog>
 
     <script type="module" src="/src/paginas/guia.js"></script>
   </body>

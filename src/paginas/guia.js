@@ -1,4 +1,5 @@
 import { iniciarComun, linkWhatsApp, alScrollear } from './comun.js';
+import { popupDescarga, emailValido } from './descarga.js';
 
 iniciarComun();
 
@@ -79,4 +80,25 @@ actualizarDiagnostico(false);
 // Links de WhatsApp con mensaje armado
 document.querySelectorAll('[data-wa]').forEach((a) => {
   a.href = linkWhatsApp(a.dataset.wa || MENSAJE_BASE);
+});
+
+// ---------- Descarga a cambio del email ----------
+const dialogoGuia = document.getElementById('descarga-guia');
+const inputEmail = dialogoGuia.querySelector('#email-guia');
+
+popupDescarga({
+  dialogo: dialogoGuia,
+  endpoint: '/api/guia/acceso',
+  // Se recuerda en el dispositivo: quien ya dejó su email descarga directo la próxima vez.
+  almacen: localStorage,
+  clave: 'guia-email',
+  leerFormulario() {
+    const email = inputEmail.value.trim();
+    if (!emailValido(email)) {
+      return { error: { mensaje: email ? 'Revisá tu email: parece que tiene un error de tipeo.' : 'Escribí tu email para recibir la guía.', campo: inputEmail } };
+    }
+    return { datos: { email } };
+  },
+  mensajes: {},
+  mensajeInvalidado: () => null,
 });

@@ -41,7 +41,7 @@ Derecho preventivo para empresas familiares agropecuarias: ordenar vínculos, bi
 
 ## Evidence on Hand
 
-- Guía completa: `public/descargas/guia-el-campo-tambien-necesita-acuerdos.pdf` (17 páginas, 6 claves, autodiagnóstico de 12 preguntas).
+- Guía completa: `private/guia.pdf`, se descarga dejando el email (ver `docs/emails-google-sheets.md`) (17 páginas, 6 claves, autodiagnóstico de 12 preguntas).
 - Foto de Florencia: `public/flor.jpg`.
 - No hay testimonios, cifras de clientes ni precio del ebook: no inventarlos.
 

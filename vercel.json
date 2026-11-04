@@ -3,16 +3,32 @@
   "cleanUrls": true,
   "functions": {
     "api/ebook/descargar.js": {
-      "includeFiles": "private/**"
+      "includeFiles": "private/ebook.pdf"
+    },
+    "api/guia/descargar.js": {
+      "includeFiles": "private/guia.pdf"
     }
   },
   "headers": [
     {
       "source": "/api/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/descargas/guia-el-campo-tambien-necesita-acuerdos.pdf",
+      "destination": "/guia",
+      "permanent": false
     }
   ]
 }

@@ -1,6 +1,8 @@
-// POST /api/ebook/acceso  { password }
+// POST /api/ebook/acceso  { email, password, registrar?, novedades? }
 // Si la contraseña es correcta devuelve un link de descarga firmado que vence en minutos.
+// Con "registrar" (primer ingreso desde el formulario) guarda el email en la planilla.
 import { crearToken, estaConfigurado, leerJson, passwordCorrecta, responderJson } from '../_lib/ebook.js';
+import { guardarContacto, normalizarEmail } from '../_lib/contactos.js';
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -14,7 +16,12 @@ export default async function handler(req, res) {
     return responderJson(res, 503, { error: 'config' });
   }
 
-  const { password } = await leerJson(req);
+  const { email, password, registrar, novedades, sitio } = await leerJson(req);
+
+  const emailLimpio = normalizarEmail(email);
+  if (!emailLimpio) {
+    return responderJson(res, 400, { error: 'email' });
+  }
 
   if (!passwordCorrecta(password)) {
     // Una pequeña demora hace impráctico probar contraseñas en masa.
@@ -22,7 +29,12 @@ export default async function handler(req, res) {
     return responderJson(res, 401, { error: 'incorrecta' });
   }
 
-  const { token, exp } = crearToken();
+  // "sitio" es un campo invisible: si viene completo lo llenó un robot.
+  if (registrar && !sitio) {
+    await guardarContacto({ email: emailLimpio, origen: 'ebook', novedades: novedades === true });
+  }
+
+  const { token, exp } = crearToken('ebook');
   return responderJson(res, 200, {
     descargar: `/api/ebook/descargar?t=${encodeURIComponent(token)}`,
     leer: `/api/ebook/descargar?t=${encodeURIComponent(token)}&ver=1`,

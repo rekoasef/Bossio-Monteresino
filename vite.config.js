@@ -8,6 +8,8 @@ const PAGINAS = { '/guia': '/guia.html', '/ebook': '/ebook.html', '/quienes-somo
 const API = {
   '/api/ebook/acceso': 'api/ebook/acceso.js',
   '/api/ebook/descargar': 'api/ebook/descargar.js',
+  '/api/guia/acceso': 'api/guia/acceso.js',
+  '/api/guia/descargar': 'api/guia/descargar.js',
 };
 
 function vercelLocal() {
@@ -35,8 +37,8 @@ function vercelLocal() {
 }
 
 export default defineConfig(({ mode }) => {
-  // Hace visibles EBOOK_PASSWORD / EBOOK_SECRET de .env.local para las funciones en local.
-  const env = loadEnv(mode, process.cwd(), 'EBOOK_');
+  // Hace visibles EBOOK_* y SHEETS_* de .env.local para las funciones en local.
+  const env = loadEnv(mode, process.cwd(), ['EBOOK_', 'SHEETS_']);
   Object.assign(process.env, env);
 
   return {

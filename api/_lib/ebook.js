@@ -1,4 +1,4 @@
-// Lógica compartida del acceso al ebook.
+// Lógica compartida de las descargas protegidas (ebook y guía).
 // Los archivos de /api que empiezan con "_" no se publican como endpoints en Vercel.
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
@@ -22,6 +22,11 @@ export function estaConfigurado() {
   return Boolean(process.env.EBOOK_PASSWORD);
 }
 
+// La guía no usa contraseña, pero sus links se firman con la misma clave.
+export function puedeFirmar() {
+  return Boolean(process.env.EBOOK_SECRET || process.env.EBOOK_PASSWORD);
+}
+
 export function passwordCorrecta(intento) {
   const real = process.env.EBOOK_PASSWORD;
   if (!real || typeof intento !== 'string' || intento.length > 200) return false;
@@ -29,20 +34,21 @@ export function passwordCorrecta(intento) {
   return timingSafeEqual(sha256(intento.trim()), sha256(real.trim()));
 }
 
-function firmar(exp) {
-  return createHmac('sha256', secreto()).update(`ebook:${exp}`).digest('base64url');
+// "recurso" separa los links: uno de la guía no sirve para bajar el ebook.
+function firmar(exp, recurso) {
+  return createHmac('sha256', secreto()).update(`${recurso}:${exp}`).digest('base64url');
 }
 
-export function crearToken(ahora = Date.now()) {
+export function crearToken(recurso = 'ebook', ahora = Date.now()) {
   const exp = String(ahora + VIGENCIA_MS);
-  return { token: `${exp}.${firmar(exp)}`, exp: Number(exp) };
+  return { token: `${exp}.${firmar(exp, recurso)}`, exp: Number(exp) };
 }
 
-export function verificarToken(token, ahora = Date.now()) {
+export function verificarToken(token, recurso = 'ebook', ahora = Date.now()) {
   if (typeof token !== 'string') return 'invalido';
   const [exp, firma] = token.split('.');
   if (!exp || !firma || !/^\d{10,16}$/.test(exp)) return 'invalido';
-  const esperada = Buffer.from(firmar(exp));
+  const esperada = Buffer.from(firmar(exp, recurso));
   const recibida = Buffer.from(firma);
   if (esperada.length !== recibida.length || !timingSafeEqual(esperada, recibida)) return 'invalido';
   if (Number(exp) < ahora) return 'vencido';

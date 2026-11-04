@@ -28,7 +28,7 @@
           <a href="/quienes-somos">Quiénes somos</a>
           <a href="/guia">Guía gratuita</a>
           <a href="/ebook" aria-current="page">Ebook</a>
-          <button class="boton boton--primario" type="button" data-abrir-acceso>
+          <button class="boton boton--primario" type="button" data-abrir="acceso">
             <i class="ph-bold ph-key" aria-hidden="true"></i> Ingresar al ebook
           </button>
         </nav>
@@ -41,7 +41,7 @@
         <a href="/quienes-somos">Quiénes somos</a>
         <a href="/guia">Guía gratuita</a>
         <a href="/ebook" aria-current="page">Ebook</a>
-        <a href="#acceso" data-abrir-acceso>Ingresar con mi contraseña</a>
+        <a href="#acceso" data-abrir="acceso">Ingresar con mi contraseña</a>
       </nav>
     </header>
 
@@ -61,7 +61,7 @@
               <a class="boton boton--primario" data-wa-compra href="https://wa.me/5493476616820" target="_blank" rel="noopener">
                 <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Quiero el ebook
               </a>
-              <button class="boton boton--fantasma" type="button" data-abrir-acceso>
+              <button class="boton boton--fantasma" type="button" data-abrir="acceso">
                 <i class="ph ph-key" aria-hidden="true"></i> Ya tengo mi contraseña
               </button>
             </div>
@@ -158,7 +158,7 @@
         <div class="contenedor">
           <div class="revela">
             <h2 id="titulo-pasos" class="seccion-titulo">Cómo lo conseguís</h2>
-            <p class="seccion-bajada">Sin registrarte en ningún lado y sin pasarelas de pago. Hablás directo con Florencia.</p>
+            <p class="seccion-bajada">Sin pasarelas de pago. Hablás directo con Florencia.</p>
           </div>
           <div class="pasos__marco" data-pasos>
           <span class="pasos__linea" aria-hidden="true"><span data-pasos-linea></span></span>
@@ -182,8 +182,8 @@
               <span class="paso__num">3</span>
               <div>
                 <h3>Ingresá y descargá</h3>
-                <p>Pegá la contraseña acá y descargá el ebook al instante. Podés leerlo online o guardarlo en PDF.</p>
-                <button class="boton boton--oscuro" type="button" data-abrir-acceso>
+                <p>Escribí tu email, pegá la contraseña y descargá el ebook al instante. Podés leerlo online o guardarlo en PDF.</p>
+                <button class="boton boton--oscuro" type="button" data-abrir="acceso">
                   <i class="ph-bold ph-key" aria-hidden="true"></i> Ingresar con mi contraseña
                 </button>
               </div>
@@ -215,7 +215,7 @@
             </details>
             <details>
               <summary>¿Lo puedo volver a descargar? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-              <p>Sí. Volvé a esta página, ingresá tu contraseña y descargalo de nuevo. Si en algún momento no te funciona, escribinos y lo resolvemos.</p>
+              <p>Sí. Volvé a esta página, ingresá tu email y tu contraseña y descargalo de nuevo. Si en algún momento no te funciona, escribinos y lo resolvemos.</p>
             </details>
             <details>
               <summary>¿Reemplaza una consulta? <i class="ph ph-plus" aria-hidden="true"></i></summary>
@@ -237,7 +237,7 @@
             <a class="boton boton--primario" data-wa-compra href="https://wa.me/5493476616820" target="_blank" rel="noopener">
               <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Quiero el ebook
             </a>
-            <button class="boton boton--fantasma" type="button" data-abrir-acceso>
+            <button class="boton boton--fantasma" type="button" data-abrir="acceso">
               <i class="ph ph-key" aria-hidden="true"></i> Ya tengo mi contraseña
             </button>
           </div>
@@ -245,7 +245,7 @@
             <i class="ph ph-file-arrow-down puente__icono" aria-hidden="true"></i>
             <span>
               <strong>Guía gratuita: El campo también necesita acuerdos</strong>
-              <span>6 claves y un autodiagnóstico de 12 preguntas. Descarga libre.</span>
+              <span>6 claves y un autodiagnóstico de 12 preguntas. Descarga gratuita.</span>
             </span>
             <i class="ph ph-arrow-right puente__flecha" aria-hidden="true"></i>
           </a>
@@ -275,7 +275,7 @@
 
     <!-- POP-UP DE ACCESO -->
     <dialog id="acceso" class="acceso" aria-labelledby="titulo-acceso">
-      <button class="acceso__cerrar" type="button" data-cerrar-acceso aria-label="Cerrar">
+      <button class="acceso__cerrar" type="button" data-cerrar aria-label="Cerrar">
         <i class="ph ph-x" aria-hidden="true"></i>
       </button>
 
@@ -283,23 +283,36 @@
         <div data-paso-form>
           <div class="acceso__icono"><i class="ph-fill ph-key" aria-hidden="true"></i></div>
           <h2 id="titulo-acceso">Ingresá a tu ebook</h2>
-          <p class="acceso__texto">Pegá la contraseña que te enviamos por WhatsApp.</p>
-          <form data-form-acceso novalidate>
-            <label for="password-ebook">Contraseña</label>
+          <p class="acceso__texto">Escribí tu email y pegá la contraseña que te enviamos por WhatsApp.</p>
+          <form data-form novalidate>
+            <label for="email-ebook">Tu email</label>
+            <div class="campo">
+              <input id="email-ebook" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="nombre@ejemplo.com" aria-describedby="error-acceso" required />
+            </div>
+            <label for="password-ebook" class="acceso__siguiente">Contraseña</label>
             <div class="campo">
               <input id="password-ebook" name="password" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Pegala acá" aria-describedby="error-acceso" required />
               <button class="campo__ver" type="button" data-ver-password aria-label="Mostrar contraseña" aria-pressed="false">
                 <i class="ph ph-eye" aria-hidden="true"></i>
               </button>
             </div>
-            <p id="error-acceso" class="acceso__error" data-error-acceso hidden>
+            <label class="casilla">
+              <input type="checkbox" name="novedades" />
+              <span>Quiero recibir por email novedades y nuevos materiales del estudio.</span>
+            </label>
+            <div class="trampa" aria-hidden="true">
+              <label for="sitio-ebook">No completar</label>
+              <input id="sitio-ebook" name="sitio" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p id="error-acceso" class="acceso__error" data-error hidden>
               <i class="ph-fill ph-warning-circle" aria-hidden="true"></i>
               <span data-error-texto></span>
             </p>
-            <button class="boton boton--primario" type="submit" data-enviar-acceso>
+            <button class="boton boton--primario" type="submit" data-enviar>
               <span data-enviar-texto>Ingresar</span>
               <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
             </button>
+            <p class="acceso__privacidad">No compartimos tu email con nadie.</p>
           </form>
         </div>
 
@@ -311,13 +324,13 @@
             <i class="ph-bold ph-download-simple" aria-hidden="true"></i> <span>Descargar el ebook (PDF)</span>
           </button>
           <button class="boton boton--contorno" type="button" data-leer>
-            <i class="ph ph-book-open-text" aria-hidden="true"></i> Leer online
+            <i class="ph ph-book-open-text" aria-hidden="true"></i> <span>Leer online</span>
           </button>
           <p class="acceso__nota" data-nota-listo>Si la descarga no arranca, tocá el botón otra vez: cada vez se genera un enlace nuevo.</p>
         </div>
       </div>
 
-      <div class="acceso__pie" data-pie-acceso>
+      <div class="acceso__pie" data-pie>
         <p>¿Todavía no tenés la contraseña y querés descargar este ebook?</p>
         <a class="boton boton--wa" data-wa-compra href="https://wa.me/5493476616820" target="_blank" rel="noopener">
           <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Conseguí tu contraseña

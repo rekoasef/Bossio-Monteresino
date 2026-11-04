@@ -1042,6 +1042,28 @@ html { scrollbar-color: #8a847d var(--fondo-2); }
 .acceso__error[hidden] { display: none; }
 .acceso__error i { font-size: 1.15rem; margin-top: 0.1rem; flex: none; }
 .acceso form .boton { width: 100%; margin-top: 1.25rem; }
+.acceso .acceso__siguiente { margin-top: 1rem; }
+.acceso .casilla {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin: 1rem 0 0;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--texto);
+  cursor: pointer;
+}
+.casilla input {
+  flex: none;
+  width: 1.15rem; height: 1.15rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--naranja-texto);
+  cursor: pointer;
+}
+.acceso__privacidad { margin: 0.9rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--texto-suave); }
+/* Campo invisible para frenar formularios completados por robots */
+.trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .tiembla { animation: tiembla 0.45s var(--ease-out); }
 @keyframes tiembla { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
 
