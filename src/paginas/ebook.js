@@ -117,9 +117,9 @@ async function pedirEnlace(password) {
 
 const MENSAJES = {
   incorrecta: 'Esa contraseña no es correcta. Copiala completa desde WhatsApp, sin espacios de más, y pegala de nuevo.',
-  vacia: 'Pegá la contraseña que te enviamos por WhatsApp.',
-  config: 'La descarga no está disponible en este momento. Escribinos por WhatsApp y te lo enviamos.',
-  red: 'No pudimos conectarnos. Revisá tu conexión e intentá de nuevo.',
+  vacia: 'Pegá la contraseña que te envío por WhatsApp.',
+  config: 'La descarga no está disponible en este momento. Escribime por WhatsApp y te lo envío.',
+  red: 'No se pudo conectar. Revisá tu conexión e intentá de nuevo.',
 };
 
 form.addEventListener('submit', async (e) => {

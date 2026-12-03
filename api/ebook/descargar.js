@@ -29,15 +29,15 @@ export default async function handler(req, res) {
   }
   if (estado !== 'ok') {
     return paginaError(res, 403, 'Enlace no válido',
-      'Para descargar el ebook ingresá la contraseña que te enviamos por WhatsApp en la página del ebook.');
+      'Para descargar el ebook ingresá la contraseña que te envío por WhatsApp en la página del ebook.');
   }
 
   let info;
   try {
     info = await stat(RUTA_PDF);
   } catch {
-    return paginaError(res, 500, 'No pudimos encontrar el archivo',
-      'Escribinos por WhatsApp y te lo enviamos enseguida.');
+    return paginaError(res, 500, 'No se encontró el archivo',
+      'Escribime por WhatsApp y te lo envío enseguida.');
   }
 
   res.statusCode = 200;

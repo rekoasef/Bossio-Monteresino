@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const mensaje = document.getElementById('mensaje')?.value || "";
 
       // Construir mensaje (Texto plano)
-      const text = `Hola Bossio & Monteresino, quiero solicitar un turno:\n\n` +
+      const text = `Hola Florencia, quiero solicitar un turno:\n\n` +
         `*Servicio:* ${servicio}\n` +
         `*Fecha:* ${fecha}\n` +
         `*Hora:* ${hora}\n` +
