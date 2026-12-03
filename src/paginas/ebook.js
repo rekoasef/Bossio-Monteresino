@@ -47,7 +47,7 @@ popupDescarga({
     if (!emailValido(email)) {
       return { error: { mensaje: email ? 'Revisá tu email: parece que tiene un error de tipeo.' : 'Escribí tu email.', campo: inputEmail } };
     }
-    if (!password) return { error: { mensaje: 'Pegá la contraseña que te enviamos por WhatsApp.', campo: inputPassword } };
+    if (!password) return { error: { mensaje: 'Pegá la contraseña que te envío por WhatsApp.', campo: inputPassword } };
     return { datos: { email, password } };
   },
   mensajes: {

@@ -4,8 +4,8 @@
 
 const MENSAJES_BASE = {
   email: 'Revisá tu email: parece que falta o tiene un error de tipeo.',
-  config: 'La descarga no está disponible en este momento. Escribinos por WhatsApp y te lo enviamos.',
-  red: 'No pudimos conectarnos. Revisá tu conexión e intentá de nuevo.',
+  config: 'La descarga no está disponible en este momento. Escribime por WhatsApp y te lo envío.',
+  red: 'No se pudo conectar. Revisá tu conexión e intentá de nuevo.',
 };
 
 function guardado(almacen, clave) {

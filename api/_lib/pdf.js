@@ -40,8 +40,8 @@ export async function entregarPdf(req, res, { recurso, archivo, nombre, volver, 
   try {
     info = await stat(ruta);
   } catch {
-    return paginaError(res, 500, 'No pudimos encontrar el archivo',
-      'Escribinos por WhatsApp y te lo enviamos enseguida.', volver);
+    return paginaError(res, 500, 'No se encontró el archivo',
+      'Escribime por WhatsApp y te lo envío enseguida.', volver);
   }
 
   res.statusCode = 200;

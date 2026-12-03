@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-Sitio del estudio jurídico Bossio & Monteresino. Ampliación 2026:
+Sitio de la Dra. María Florencia Bossio · Estudio Jurídico (hasta 2026, «Bossio & Monteresino»; la sociedad se disolvió y el estudio quedó a cargo de Florencia). Ampliación 2026:
 
 - `/guia`: página de la guía gratuita «El campo también necesita acuerdos» (PDF). Se llega por QR; el éxito es que la persona la descargue y, después, consulte por WhatsApp.
 - `/ebook`: página de venta del ebook «La empresa que construimos, la familia que somos». El éxito es que la persona escriba por WhatsApp para comprarlo y, una vez que paga, descargue el ebook con la contraseña que le envía Florencia.
@@ -35,7 +35,7 @@ Derecho preventivo para empresas familiares agropecuarias: ordenar vínculos, bi
 
 ## Brand Commitments
 
-- Nombre: Bossio & Monteresino · Estudio Jurídico. Logo en `public/logo.png`.
+- Nombre: Florencia Bossio · Estudio Jurídico. El sitio habla en primera persona del singular («acompaño», «escribime»); nunca «nosotras» ni «las socias». Logo nuevo pendiente: `public/logo.png` todavía muestra «Bossio & Monteresino» hasta que Florencia mande el suyo.
 - Voz: cercana, clara, rioplatense (voseo), sin dramatismo ni promesas legales.
 - La guía usa una portada de atardecer en el campo; es un activo real del material.
 

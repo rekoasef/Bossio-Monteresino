@@ -1,5 +1,5 @@
 /**
- * Planilla de emails del sitio Bossio & Monteresino.
+ * Planilla de emails del sitio de Florencia Bossio.
  * Recibe los emails de quienes descargan la guía gratuita o el ebook y los anota en la hoja "Emails".
  * Instalación: ver docs/emails-google-sheets.md
  */

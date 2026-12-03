@@ -11,7 +11,7 @@ export default function handler(req, res) {
     volver: { href: '/ebook', texto: 'Volver a la página del ebook' },
     mensajes: {
       vencido: 'Por seguridad, cada enlace de descarga dura unos minutos. Volvé a la página del ebook, tocá «Descargar» y se genera uno nuevo con tu contraseña.',
-      invalido: 'Para descargar el ebook ingresá tu email y la contraseña que te enviamos por WhatsApp en la página del ebook.',
+      invalido: 'Para descargar el ebook ingresá tu email y la contraseña que te envío por WhatsApp en la página del ebook.',
     },
   });
 }
